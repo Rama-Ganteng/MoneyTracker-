@@ -1,0 +1,15 @@
+app = "bot-keuangan-yusuf"
+primary_region = "sin"
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+
+[mounts]
+  source = "keuangan_data"
+  destination = "/data"
+
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"

@@ -2,7 +2,9 @@ const ExcelJS = require('exceljs');
 const path = require('path');
 const fs = require('fs');
 
-const FILE_PATH = path.join(__dirname, 'keuangan.xlsx');
+const FILE_PATH = process.env.NODE_ENV === 'production'
+  ? '/data/keuangan.xlsx'
+  : path.join(__dirname, 'keuangan.xlsx');
 
 const SHEETS = {
   TRANSAKSI: 'Transaksi',
